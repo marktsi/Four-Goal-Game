@@ -73,7 +73,7 @@
   }
   .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
   .legend-dot.red  { background: #C61D23; }
-  .legend-dot.blue { background: #1a6eb5; }
+  .legend-dot.white { background: #e8e8e8; }
   .legend-dot.coach { background: #8d939c; }
   .legend-dot.zone { background: rgba(244,208,63,0.25); border: 1.5px dashed rgba(244,208,63,0.8); border-radius: 2px; }
 
@@ -142,7 +142,7 @@
 
 <div class="legend">
   <div class="legend-item"><div class="legend-dot red"></div>Red — attackers (must score in all 4 goals)</div>
-  <div class="legend-item"><div class="legend-dot blue"></div>Blue — defenders</div>
+  <div class="legend-item"><div class="legend-dot white"></div>White — defenders</div>
   <div class="legend-item"><div class="legend-dot zone"></div>5×5 yd zones — no defenders allowed</div>
   <div class="legend-item"><div class="legend-dot coach"></div>Grey — coach with the balls</div>
 </div>
@@ -1028,7 +1028,7 @@ function peopleItems(items, shadows){
 // ║  DRILL — Four Goal Game (4v4)                                    ║
 // ╚══════════════════════════════════════════════════════════════════╝
 // 41 × 27.4 m (45 × 30 yd), a goal centred on each side and a 5 × 5 yd zone in front of each goal
-// that no defender may enter. Red (4) must score in all four goals to win; Blue (4) defend. The
+// that no defender may enter. Red (4) must score in all four goals to win; White (4) defend. The
 // coach on the near touchline serves every ball to Red. Board coordinates are the 2D board's
 // percentages: [x % from the left side (0) to the right (100), y % from the top end (0) to the bottom].
 const WID = 41, DEP = 27.4, HX = WID/2, HZ = DEP/2, ZS = 4.6, GW = 3.66, GH = 1.83;
@@ -1045,7 +1045,7 @@ const CAM_AIR  = { pos:[0,34,-18], look:[0,0,0], f:250, cy:128 };
 const CAM_PLAY = { y:22, back:15, kx:.5, kz:.45, lx:.5, lz:.45, f:235, cy:140 };
 const cam = lookCam(CAM_AIR);
 
-// Actors: Red 0–3 (#1–#4), Blue 4–7 (#1–#4), coach 8 on the near touchline with the balls.
+// Actors: Red 0–3 (#1–#4), White 4–7 (#1–#4), coach 8 on the near touchline with the balls.
 // holder: who has the ball at the end of the phase (a change of holder is a pass).
 // tgt: the goal Red are attacking (attackers open up towards it). Every pass is checked so the ball
 // goes to its receiver with no defender in the lane, and no defender ever stands in a zone.
@@ -1064,7 +1064,7 @@ const serve = (tgt, i=0, via=M(-3.0,-0.4), to=M(-5.4,-2.8), b)=>step({ label:`Co
 
 const PH = [
 step({ label:"Set Up", air:true, holder:8, tgt:'top',
-  desc:"4v4. Same team must score in ALL four goals to win. Defenders (Blue) cannot stand in the 5×5 yd zones in front of each goal. The coach on the touchline serves every ball to Red." }),
+  desc:"4v4. Same team must score in ALL four goals to win. Defenders (White) cannot stand in the 5×5 yd zones in front of each goal. The coach on the touchline serves every ball to Red." }),
 serve('top'),
 // ── Goal 1 — TOP ──
 step({ label:"Attack 1 (top): pass 1", holder:3, tgt:'top', onMove:M(-5.8,-2.4),
@@ -1098,33 +1098,33 @@ step({ label:"Attack 3 (bottom): pass 2", holder:3, tgt:'bottom', inStride:true,
   desc:"Red 3 plays it down to Red 4, running towards the bottom goal." },
   { r:[[2,M(1.2,0.0)],[3,M(0.7,-3.2)],[0,M(-4.0,-4.4)]], b:[[2,M(0.8,-8.2)],[3,M(-5.8,-4.4)]] }),
 step({ label:"Attack 3 (bottom): Red 4 drives", holder:3, tgt:'bottom', dribble:true, touches:1, hold:1.1, go:{ 0:0, 6:0, 7:.2 },
-  desc:"Red 4 drives to the right side. Blue 3 moves across to defend, and that opens the space behind." },
+  desc:"Red 4 drives to the right side. White 3 moves across to defend, and that opens the space behind." },
   { r:[[3,M(2.2,-5.4)],[0,M(-3.0,-7.0)]], b:[[2,M(2.7,-7.7)],[3,M(-4.6,-6.4)]] }),
 step({ label:"Attack 3 (bottom): pass 3", holder:0, tgt:'bottom', inStride:true, onMove:M(2.4,-5.9), go:{ 0:0 },
-  desc:"Red 1 runs to the left of Blue 3 and into the bottom zone. Red 4 slides the pass across." },
+  desc:"Red 1 runs to the left of White 3 and into the bottom zone. Red 4 slides the pass across." },
   { r:[[3,M(2.5,-6.2)],[0,M(-1.0,-11.0)]], b:[[2,M(2.9,-7.7)],[3,M(-3.8,-7.9)]] }),
 step({ label:"GOAL 3 (bottom)", holder:0, tgt:'bottom', goal:'bottom', onMove:M(-0.8,-11.8), shot:WB([1.3, -HZ-.35]), go:{ 6:0, 7:0 },
   desc:"Red 1 scores in the bottom goal. 3 down — one to go." },
   { r:[[0,M(-0.6,-12.4)]], b:[[2,M(1.2,-8.5)],[3,M(-3.0,-9.4)]] }),
-// ── Goal 4 — LEFT ── only one goal left, so Blue know where it is going: Blue 1 and 4 get across to the
-// zone early and Blue 3 recovers from behind (Blue 3 starts out of the coach's line to Red 2)
+// ── Goal 4 — LEFT ── only one goal left, so White know where it is going: White 1 and 4 get across to the
+// zone early and White 3 recovers from behind (White 3 starts out of the coach's line to Red 2)
 restart(3, 'left', [[2,M(1.6,-8.0)],[0,M(-3.4,5.8)]]),
 serve('left', 1, M(2.8,-0.3), M(3.0,-3.0), [[1,M(4.7,-2.0)],[0,M(-6.6,4.8)],[3,M(-11.6,0.6)]]),
 step({ label:"Attack 4 (left): pass 1", holder:2, tgt:'left', onMove:M(2.8,-2.6), go:{ 4:0, 7:0, 6:.2 },
-  desc:"Last goal, so Blue know where it's going. Blue 1 and Blue 4 get across early. Red 2 plays to Red 3, and Red 1 sprints wide." },
+  desc:"Last goal, so White know where it's going. White 1 and White 4 get across early. Red 2 plays to Red 3, and Red 1 sprints wide." },
   { r:[[1,M(2.4,-2.0)],[2,M(-3.6,1.6)],[0,M(-13.4,-3.6)]], b:[[0,M(-11.8,3.6)],[2,M(-5.4,-6.2)],[3,M(-14.2,0.9)]] }),
 step({ label:"Attack 4 (left): pass 2", holder:0, tgt:'left', inStride:true, onMove:M(-4.3,1.2), go:{ 6:0 },
-  desc:"Two Blues guard the edge of the zone and Blue 3 chases back. Red 3 finds Red 1 running in on the outside." },
+  desc:"Two Whites guard the edge of the zone and White 3 chases back. Red 3 finds Red 1 running in on the outside." },
   { r:[[2,M(-5.0,1.0)],[0,M(-17.6,-1.9)]], b:[[0,M(-14.4,2.6)],[2,M(-11.6,-5.0)],[3,M(-15.2,0.5)]] }),
 step({ label:"GOAL 4 (left) — GAME WON!", holder:0, tgt:'left', goal:'left', win:true, onMove:M(-18.4,-1.5), shot:WB([-HX-.35, 1.4]),
-  desc:"Blue can't follow into the zone. Red 1 finishes first, and Red win the game with all four goals scored." },
+  desc:"White can't follow into the zone. Red 1 finishes first, and Red win the game with all four goals scored." },
   { r:[[0,M(-19.0,-1.2)]], b:[[0,M(-15.2,1.5)],[2,M(-14.2,-3.6)],[3,M(-15.3,-0.7)]] })
 ];
 // goals already in before each phase, and once its ball is in
 { let done=[]; PH.forEach(ph=>{ ph.before=done.slice(); if(ph.goal) done=[...done, ph.goal]; ph.after=done.slice(); }); }
 
 // Game-share pace: first time where the angle allows; runs carry on; quick passes.
-const DRILL = { teams:[...Array(4).fill('red'), ...Array(4).fill('blue'), '#8d939c'],
+const DRILL = { teams:[...Array(4).fill('red'), ...Array(4).fill('white'), '#8d939c'],
                 roles:[...Array(4).fill('att'), ...Array(4).fill('def'), 'coach'],
                 oneTouch:true, flow:true, setUp:true, chain:true, rollOn:true, ballK:1.3,
                 centre: idx=>GOALS[PH[idx].tgt].c.slice() };
@@ -1278,7 +1278,7 @@ function sayText(i){
     .replace(/\b1-2\b/g, 'one two').replace(/(\d)\s*[×x]\s*(\d)/g, '$1 by $2').replace(/\s*×\s*/g, ' by ')
     .replace(/\byds\b/g, 'yards').replace(/\byd\b/g, 'yard').replace(/(\d)\s*m\b/g, '$1 metres').replace(/\bGKs\b/g, 'keepers').replace(/\bGK\b/g, 'keeper')
     .replace(/\s*—\s*/g, ', ').replace(/\s*→\s*/g, ', then ').replace(/#(\d)/g, 'number $1').replace(/\s*&\s*/g, ' and ').replace(/\be\.g\./g, 'for example')
-    .replace(/\b([RBY])(\d)\b/g, (m,c,n)=>({ R:'Red ', B:'Blue ', Y:'Yellow ' })[c]+n).replace(/(\d)\s*–\s*(\d)/g, '$1 to $2')
+    .replace(/\b([RWY])(\d)\b/g, (m,c,n)=>({ R:'Red ', W:'White ', Y:'Yellow ' })[c]+n).replace(/(\d)\s*–\s*(\d)/g, '$1 to $2')
     .replace(/\b(\d)-(\d)-(\d)(?:-(\d))?\b/g, (m,...d)=>d.slice(0,4).filter(x=>x!=null && x!=='').join(' ')).replace(/\b1-2s\b/g, 'one twos')
     .replace(/\s\+\s/g, ' plus ').replace(/\bvs\b\.?/g, 'versus').replace(/([a-z])\/([a-z])/gi, '$1 or $2')
     .replace(/\bDEF\b/g, 'defender').replace(/\bMID\b/g, 'midfielder').replace(/\b[A-Z]{3,}\b/g, w=>w.toLowerCase())
